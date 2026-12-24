@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Ask your highlights — HighlightLoop{% endblock %}
+{% block content %}
+<h1>Chat with your highlights</h1>
+<p class="muted">Ask a question across everything you've highlighted. With an LLM key in <a href="{{ url_for('settings') }}">Settings</a> you get full answers; without one, the best matching passages are shown instead.</p>
+<form method="post">
+  <label>Your question</label>
+  <input type="text" name="question" required value="{{ question }}" placeholder="e.g. What did I read about habits?">
+  <button class="btn" type="submit">Ask</button>
+</form>
+{% if answer %}
+<div class="card" style="white-space: pre-wrap; font-size: 17px;">{{ answer }}</div>
+{% endif %}
+{% endblock %}

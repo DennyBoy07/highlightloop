@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}{{ doc.source_title }} — Reader{% endblock %}
+{% block content %}
+<h1>{{ doc.source_title }}</h1>
+<p class="muted">{% if doc.source_author %}{{ doc.source_author }} · {% endif %}{{ doc.source_kind }}{% if doc.source_url %} · <a href="{{ doc.source_url }}">original</a>{% endif %}</p>
+<div class="toolbar">
+  <button class="btn" id="listenBtn">▶ Listen (text-to-speech)</button>
+  <button class="btn light" id="stopBtn">Stop</button>
+  <select id="sleepTimer" style="width:auto">
+    <option value="0">No sleep timer</option>
+    <option value="5">Sleep in 5 min</option>
+    <option value="15">Sleep in 15 min</option>
+    <option value="30">Sleep in 30 min</option>
+  </select>
+  <a class="btn light" href="{{ url_for('read_summary', doc_id=doc.id) }}">Summarize</a>
+  <form method="post" action="{{ url_for('read_status', doc_id=doc.id) }}" style="display:inline">
+    <input type="hidden" name="status" value="later">
+    <button class="btn light" type="submit">Read later</button>
+  </form>
+  <form method="post" action="{{ url_for('read_status', doc_id=doc.id) }}" style="display:inline">
+    <input type="hidden" name="status" value="archive">
+    <button class="btn light" type="submit">Archive</button>
+  </form>
+</div>
+<p class="muted">Select any text to highlight it:</p>
+<div class="toolbar">
+  <button class="btn gold" id="hlBtn">✎ Highlight selection</button>
+</div>
+<div class="doc" id="docText">{% for para in doc.content.split('\n\n') %}<p>{{ para }}</p>{% endfor %}</div>
+<h2>Highlights in this document ({{ highlights|length }})</h2>
+{% for h in highlights %}
+<div class="hl">“{{ h.text }}”{% if h.note %}<div class="note">Note: {{ h.note }}</div>{% endif %}</div>
+{% endfor %}
+<script>
+const docEl = document.getElementById('docText');
+document.getElementById('hlBtn').onclick = async () => {
+  const sel = window.getSelection().toString().trim();
+  if (!sel) { alert('Select some text in the document first.'); return; }
+  const fd = new FormData(); fd.append('text', sel);
+  const r = await fetch('{{ url_for("read_highlight", doc_id=doc.id) }}', {method: 'POST', body: fd});
+  const j = await r.json();
+  if (j.ok) location.reload(); else alert('Could not save highlight.');
+};
+// Text-to-speech (free, in-browser voices) with sleep timer
+let utter = null, sleepTimer = null;
+document.getElementById('listenBtn').onclick = () => {
+  speechSynthesis.cancel();
+  utter = new SpeechSynthesisUtterance(docEl.innerText);
+  utter.rate = 1.0;
+  speechSynthesis.speak(utter);
+  const mins = parseInt(document.getElementById('sleepTimer').value, 10);
+  if (sleepTimer) clearTimeout(sleepTimer);
+  if (mins > 0) sleepTimer = setTimeout(() => speechSynthesis.cancel(), mins * 60000);
+};
+document.getElementById('stopBtn').onclick = () => { speechSynthesis.cancel(); if (sleepTimer) clearTimeout(sleepTimer); };
+// Reading progress: save scroll position as progress
+window.addEventListener('scroll', () => {
+  const el = document.documentElement;
+  const p = el.scrollTop / Math.max(1, el.scrollHeight - el.clientHeight);
+  if (p > 0.9) {
+    const fd = new FormData(); fd.append('status', 'archive'); fd.append('progress', '1');
+    fetch('{{ url_for("read_status", doc_id=doc.id) }}', {method: 'POST', body: fd});
+  }
+}, {passive: true});
+// Keyboard reading: j/k scroll, h highlight selection, l listen
+document.addEventListener('keydown', (e) => {
+  if (e.target.matches('input, textarea, select')) return;
+  if (e.key === 'j') window.scrollBy({top: 400, behavior: 'smooth'});
+  else if (e.key === 'k') window.scrollBy({top: -400, behavior: 'smooth'});
+  else if (e.key === 'h') document.getElementById('hlBtn').click();
+  else if (e.key === 'l') document.getElementById('listenBtn').click();
+});
+</script>
+{% endblock %}

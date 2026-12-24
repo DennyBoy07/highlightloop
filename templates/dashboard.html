@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — HighlightLoop{% endblock %}
+{% block content %}
+<h1>Your reading, remembered.</h1>
+<p class="muted">Highlights from every book and article, resurfaced every day.</p>
+<div class="statgrid">
+  <div class="stat"><b>{{ stats.highlights }}</b><span>highlights</span></div>
+  <div class="stat"><b>{{ stats.sources }}</b><span>books &amp; sources</span></div>
+  <div class="stat"><b>{{ stats.documents }}</b><span>saved to read</span></div>
+  <div class="stat"><b>{{ stats.due_today }}</b><span>due for review</span></div>
+  <div class="stat"><b>{{ stats.cards_due }}</b><span>flashcards due</span></div>
+  <div class="stat"><b>{{ stats.streak }} 🔥</b><span>day streak</span></div>
+</div>
+<div class="toolbar">
+  <a class="btn gold" href="{{ url_for('review') }}">Start Daily Review ({{ stats.due_today }} due)</a>
+  <a class="btn" href="{{ url_for('add') }}">+ Add highlight</a>
+  <a class="btn" href="{{ url_for('import_page') }}">Import Kindle / CSV / Kobo</a>
+  <a class="btn" href="{{ url_for('reader_save') }}">Save an article</a>
+</div>
+<h2>Recent highlights</h2>
+{% for h in recent %}
+<div class="hl">“{{ h.text }}”
+  <div class="meta">— {{ h.source_title }}{% if h.source_author %} by {{ h.source_author }}{% endif %}</div>
+</div>
+{% else %}
+<p class="muted">No highlights yet. <a href="{{ url_for('import_page') }}">Import your Kindle clippings</a> or add one by hand.</p>
+{% endfor %}
+{% if docs %}
+<h2>Reader inbox</h2>
+{% for d in docs %}
+<div class="card"><a href="{{ url_for('read_doc', doc_id=d.id) }}">{{ d.source_title }}</a>
+<span class="muted"> · {{ d.status }}</span></div>
+{% endfor %}
+{% endif %}
+{% endblock %}

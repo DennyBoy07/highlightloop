@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Exports — HighlightLoop{% endblock %}
+{% block content %}
+<h1>Exports</h1>
+{% if msg %}<div class="msg">{{ msg }}</div>{% endif %}
+<p class="muted">Your highlights are yours. Take them anywhere — nothing is locked in.</p>
+<div class="toolbar">
+  <a class="btn" href="{{ url_for('export_all_csv') }}">Download CSV</a>
+  <a class="btn" href="{{ url_for('export_all_json') }}">Download JSON</a>
+  <a class="btn" href="{{ url_for('export_obsidian') }}">Download Obsidian vault (.zip)</a>
+</div>
+<h2>Per book (Markdown)</h2>
+{% for b in books %}
+<div class="card"><a href="{{ url_for('export_book_md', source_id=b.id) }}">{{ b.title }}</a></div>
+{% endfor %}
+<h2>Notion (needs your own integration token)</h2>
+<div class="card">
+  <form method="post" action="{{ url_for('export_notion') }}">
+    <label>Notion integration token</label>
+    <input type="password" name="token" placeholder="ntn_...">
+    <label>Parent page ID</label>
+    <input type="text" name="page_id" placeholder="The page your books will be created under">
+    <button class="btn" type="submit">Export all books to Notion</button>
+  </form>
+  <p class="muted">Each book becomes a Notion page with its highlights as quote blocks. Roam, Evernote and Logseq users: use the Markdown export above — it imports directly.</p>
+</div>
+{% endblock %}

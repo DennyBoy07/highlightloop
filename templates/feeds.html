@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}RSS feeds — HighlightLoop{% endblock %}
+{% block content %}
+<h1>RSS feeds</h1>
+{% if msg %}<div class="msg">{{ msg }}</div>{% endif %}
+<form method="post">
+  <label>Feed URL</label>
+  <input type="url" name="url" required placeholder="https://example.com/feed.xml">
+  <button class="btn" type="submit">Subscribe &amp; fetch</button>
+</form>
+{% for f in feeds %}
+<div class="card"><b>{{ f.title or f.url }}</b><br><span class="muted">{{ f.url }} · last fetched {{ f.last_fetched }}</span></div>
+{% else %}
+<p class="muted">No feeds yet.</p>
+{% endfor %}
+{% endblock %}

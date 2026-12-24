@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Import — HighlightLoop{% endblock %}
+{% block content %}
+<h1>Import highlights</h1>
+{% if msg %}<div class="msg">{{ msg }}</div>{% endif %}
+<div class="card">
+  <h3>Kindle — My Clippings.txt</h3>
+  <p class="muted">Plug your Kindle in, copy <i>My Clippings.txt</i> from its documents folder, upload it here.</p>
+  <form method="post" enctype="multipart/form-data">
+    <input type="hidden" name="kind" value="kindle">
+    <input type="file" name="file" accept=".txt" required>
+    <button class="btn" type="submit">Import Kindle clippings</button>
+  </form>
+</div>
+<div class="card">
+  <h3>CSV export (Readwise / generic)</h3>
+  <p class="muted">Columns: Highlight, Title, Author, URL, Note, Tags, Date.</p>
+  <form method="post" enctype="multipart/form-data">
+    <input type="hidden" name="kind" value="csv">
+    <input type="file" name="file" accept=".csv" required>
+    <button class="btn" type="submit">Import CSV</button>
+  </form>
+</div>
+<div class="card">
+  <h3>Kobo — KoboReader.sqlite</h3>
+  <p class="muted">Copy <i>KoboReader.sqlite</i> from your Kobo's .kobo folder and upload it. Your bookmarks become highlights.</p>
+  <form method="post" enctype="multipart/form-data">
+    <input type="hidden" name="kind" value="kobo">
+    <input type="file" name="file" accept=".sqlite,.db" required>
+    <button class="btn" type="submit">Import Kobo highlights</button>
+  </form>
+</div>
+<div class="card">
+  <h3>Paper book — photograph a page</h3>
+  <p class="muted">Snap the page, transcribe (or OCR, if Tesseract is installed), save the highlight.</p>
+  <a class="btn" href="{{ url_for('capture') }}">Capture a paper book</a>
+</div>
+<div class="card">
+  <h3>X thread — paste the thread text</h3>
+  <p class="muted">X blocks logged-out fetching, so paste the thread text — it lands in Reader as a document you can highlight.</p>
+  <form method="post">
+    <input type="hidden" name="kind" value="thread">
+    <label>Thread title</label>
+    <input type="text" name="title" placeholder="e.g. Naval on leverage">
+    <label>Author (optional)</label>
+    <input type="text" name="author" placeholder="@naval">
+    <label>Thread URL (optional)</label>
+    <input type="url" name="url" placeholder="https://x.com/...">
+    <label>Thread text</label>
+    <textarea name="text"></textarea>
+    <button class="btn" type="submit">Save thread to Reader</button>
+  </form>
+</div>
+<div class="card">
+  <h3>Paste highlights (one per line)</h3>
+  <form method="post">
+    <input type="hidden" name="kind" value="paste">
+    <label>Book title</label>
+    <input type="text" name="title" placeholder="e.g. Deep Work">
+    <label>Author (optional)</label>
+    <input type="text" name="author">
+    <label>Highlights, one per line</label>
+    <textarea name="text"></textarea>
+    <button class="btn" type="submit">Add pasted highlights</button>
+  </form>
+</div>
+<p class="muted">Apple Books: export your highlights as a file (or copy them into the paste box above). Kobo and Kindle are read directly from the device files.</p>
+{% endblock %}

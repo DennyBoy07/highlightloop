@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Capture a paper book — HighlightLoop{% endblock %}
+{% block content %}
+<h1>Capture from a paper book</h1>
+<p class="muted">Photograph the page. If Tesseract OCR is installed on this machine the text is read automatically — otherwise transcribe it next to the photo.</p>
+{% if not photo %}
+<form method="post" enctype="multipart/form-data">
+  <label>Photo of the page</label>
+  <input type="file" name="photo" accept="image/*" required>
+  <button class="btn" type="submit">Upload photo</button>
+</form>
+{% else %}
+<img src="{{ url_for('static', filename=photo) }}" style="max-width:100%; border-radius:10px; border:1px solid #ddd">
+<form method="post" style="margin-top:14px">
+  <label>Book title</label>
+  <input type="text" name="title" placeholder="e.g. The Creative Act">
+  <label>Author (optional)</label>
+  <input type="text" name="author">
+  <label>Highlight text{% if ocr_text %} (read by OCR — check it){% endif %}</label>
+  <textarea name="text" required>{{ ocr_text }}</textarea>
+  <label>Note (optional)</label>
+  <input type="text" name="note">
+  <button class="btn" type="submit">Save highlight</button>
+</form>
+{% if not ocr_text %}<p class="muted">No OCR text — Tesseract is not installed on this machine. Transcribe the passage above; the photo stays with the book page.</p>{% endif %}
+{% endif %}
+{% endblock %}

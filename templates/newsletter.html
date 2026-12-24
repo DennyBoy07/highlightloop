@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Newsletters — HighlightLoop{% endblock %}
+{% block content %}
+<h1>Newsletters</h1>
+{% if msg %}<div class="msg">{{ msg }}</div>{% endif %}
+<div class="card">
+  <h3>Fetch from your inbox (IMAP)</h3>
+  <p class="muted">Add your IMAP server, username and password in <a href="{{ url_for('settings') }}">Settings</a>, then fetch the latest newsletters into your Reader inbox.</p>
+  <form method="post">
+    <input type="hidden" name="action" value="imap">
+    <button class="btn" type="submit">Fetch latest 20 emails</button>
+  </form>
+</div>
+<div class="card">
+  <h3>Or paste a newsletter</h3>
+  <form method="post">
+    <label>Subject</label>
+    <input type="text" name="subject" placeholder="Newsletter title">
+    <label>Body</label>
+    <textarea name="body"></textarea>
+    <button class="btn" type="submit">Save newsletter</button>
+  </form>
+</div>
+{% endblock %}

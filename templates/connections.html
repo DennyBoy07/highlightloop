@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Connections — HighlightLoop{% endblock %}
+{% block content %}
+<h1>Themed Connections</h1>
+<p class="muted">Highlights that connect to each other — through shared tags and topics across your books.</p>
+{% if base %}
+<h2>Connections for: “{{ base.text[:100] }}”</h2>
+{% for h in related %}
+<div class="hl">“{{ h.text }}”<div class="meta">— {{ h.source_title }}</div></div>
+{% else %}
+<p class="muted">No connected highlights yet — tag your highlights and connections will appear here.</p>
+{% endfor %}
+{% endif %}
+<h2>Recent highlights</h2>
+{% for h in recent %}
+<div class="hl">“{{ h.text }}”<div class="meta">— {{ h.source_title }} · <a href="{{ url_for('connections', highlight=h.id) }}">find connections</a></div></div>
+{% endfor %}
+{% endblock %}

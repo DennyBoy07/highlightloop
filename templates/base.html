@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}HighlightLoop{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+  <a class="logo" href="{{ url_for('index') }}">HighlightLoop</a>
+  <nav>
+    <a href="{{ url_for('index') }}">Dashboard</a>
+    <a href="{{ url_for('library') }}">Library</a>
+    <a href="{{ url_for('reader') }}">Reader</a>
+    <a href="{{ url_for('review') }}">Daily Review</a>
+    <a href="{{ url_for('mastery') }}">Mastery</a>
+    <a href="{{ url_for('ask') }}">Ask</a>
+    <a href="{{ url_for('exports_page') }}">Exports</a>
+    <a href="{{ url_for('settings') }}">Settings</a>
+  </nav>
+  <form class="topsearch" action="{{ url_for('search') }}" method="get">
+    <input name="q" placeholder="Search highlights…" value="{{ request.args.get('q','') }}">
+  </form>
+</header>
+<main>
+{% block content %}{% endblock %}
+</main>
+<footer>HighlightLoop — free Readwise clone · your data stays on your machine</footer>
+</body>
+</html>

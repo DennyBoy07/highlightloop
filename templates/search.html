@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Search — HighlightLoop{% endblock %}
+{% block content %}
+<h1>Search{% if q %}: “{{ q }}”{% endif %}</h1>
+{% for r in results %}
+<div class="hl">“{{ r.text }}”
+  <div class="meta">— {{ r.source_title }}{% if r.source_author %} by {{ r.source_author }}{% endif %}
+  {% for t in r.tags %}<a class="tag" href="{{ url_for('library', tag=t) }}">#{{ t }}</a>{% endfor %}</div>
+  {% if r.note %}<div class="note">Note: {{ r.note }}</div>{% endif %}
+</div>
+{% else %}
+{% if q %}<p class="muted">No highlights match “{{ q }}”.</p>{% endif %}
+{% endfor %}
+{% if doc_results %}
+<h2>In saved documents</h2>
+{% for d in doc_results %}
+<div class="card"><a href="{{ url_for('read_doc', doc_id=d.id) }}">{{ d.source_title }}</a>
+<span class="muted"> · {{ d.status }}</span></div>
+{% endfor %}
+{% endif %}
+{% endblock %}

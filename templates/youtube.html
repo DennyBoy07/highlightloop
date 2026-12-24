@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}YouTube — HighlightLoop{% endblock %}
+{% block content %}
+<h1>YouTube transcript</h1>
+{% if msg %}<div class="msg">{{ msg }}</div>{% endif %}
+<form method="post">
+  <label>YouTube video URL</label>
+  <input type="url" name="url" required placeholder="https://www.youtube.com/watch?v=...">
+  <button class="btn" type="submit">Import transcript</button>
+</form>
+<p class="muted">Uses YouTube's public captions endpoint — no API key. Videos without captions can't be imported.</p>
+{% endblock %}

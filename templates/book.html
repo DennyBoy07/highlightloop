@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}{{ src.title }} — HighlightLoop{% endblock %}
+{% block content %}
+<h1>{{ src.title }}</h1>
+<p class="muted">{% if src.author %}by {{ src.author }} · {% endif %}{{ src.kind }} · from {{ src.origin }}{% if src.url %} · <a href="{{ src.url }}">source link</a>{% endif %}</p>
+{% if doc %}<p><a class="btn" href="{{ url_for('read_doc', doc_id=doc.id) }}">Read in Reader</a></p>{% endif %}
+<p><a class="btn light" href="{{ url_for('export_book_md', source_id=src.id) }}">Export as Markdown</a></p>
+<h2>Highlights ({{ highlights|length }})</h2>
+{% for h in highlights %}
+<div class="hl">“{{ h.text }}”
+  {% if h.note %}<div class="note">Note: {{ h.note }}</div>{% endif %}
+  <div class="meta">{% if h.location %}Location {{ h.location }} · {% endif %}{{ h.created }}
+  {% for t in h.tags %}<a class="tag" href="{{ url_for('library', tag=t) }}">#{{ t }}</a>{% endfor %}
+  <a href="{{ url_for('share_png', hid=h.id) }}">share as image</a></div>
+  <form method="post" action="{{ url_for('mastery') }}" style="display:inline">
+    <input type="hidden" name="action" value="create">
+    <input type="hidden" name="highlight_id" value="{{ h.id }}">
+    <button class="btn light" type="submit">Make flashcard</button>
+  </form>
+  <form method="post" action="{{ url_for('highlight_delete', hid=h.id) }}" style="display:inline" onsubmit="return confirm('Delete this highlight?')">
+    <button class="btn danger" type="submit">Delete</button>
+  </form>
+</div>
+{% else %}
+<p class="muted">No highlights for this book yet.</p>
+{% endfor %}
+<h2>Add a highlight</h2>
+<form method="post" action="{{ url_for('book_add', source_id=src.id) }}">
+  <label>Highlight text</label>
+  <textarea name="text" required></textarea>
+  <label>Note (optional)</label>
+  <input type="text" name="note">
+  <label>Location (optional)</label>
+  <input type="text" name="location" placeholder="e.g. page 42 / loc 1234">
+  <label>Tags (comma-separated)</label>
+  <input type="text" name="tags" placeholder="e.g. habits, psychology">
+  <button class="btn" type="submit">Add highlight</button>
+</form>
+{% endblock %}

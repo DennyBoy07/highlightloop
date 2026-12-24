@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Settings — HighlightLoop{% endblock %}
+{% block content %}
+<h1>Settings</h1>
+<form method="post">
+  <h2>Ghostreader (AI assistant) — bring your own key</h2>
+  <p class="muted">Any OpenAI-compatible endpoint works (OpenAI, Groq, OpenRouter, Ollama…). Nothing is sent anywhere unless you add a key.</p>
+  <label>LLM base URL</label>
+  <input type="url" name="llm_base_url" value="{{ vals.llm_base_url }}" placeholder="https://api.openai.com/v1">
+  <label>LLM API key</label>
+  <input type="password" name="llm_api_key" value="{{ vals.llm_api_key }}" placeholder="sk-...">
+  <label>Model</label>
+  <input type="text" name="llm_model" value="{{ vals.llm_model }}" placeholder="gpt-4o-mini">
+  <h2>Daily Review</h2>
+  <label>Highlights per review</label>
+  <input type="number" name="review_size" value="{{ vals.review_size }}" min="1" max="50">
+  <h2>Newsletters (IMAP — your own mailbox)</h2>
+  <label>IMAP server</label>
+  <input type="text" name="imap_server" value="{{ vals.imap_server }}" placeholder="imap.gmail.com">
+  <label>IMAP username</label>
+  <input type="text" name="imap_user" value="{{ vals.imap_user }}" placeholder="you@example.com">
+  <label>IMAP password / app password</label>
+  <input type="password" name="imap_password" value="{{ vals.imap_password }}">
+  <h2>Daily Review email digest (SMTP — your own mail account)</h2>
+  <p class="muted">Set these to get the Daily Review by email, like Readwise's daily email. Leave blank to skip email entirely.</p>
+  <label>SMTP server</label>
+  <input type="text" name="smtp_server" value="{{ vals.smtp_server }}" placeholder="smtp.gmail.com">
+  <label>SMTP port</label>
+  <input type="number" name="smtp_port" value="{{ vals.smtp_port }}">
+  <label>SMTP username</label>
+  <input type="text" name="smtp_user" value="{{ vals.smtp_user }}" placeholder="you@example.com">
+  <label>SMTP password / app password</label>
+  <input type="password" name="smtp_password" value="{{ vals.smtp_password }}">
+  <label>Send digest to (defaults to SMTP username)</label>
+  <input type="text" name="digest_to" value="{{ vals.digest_to }}" placeholder="you@example.com">
+  <button class="btn" type="submit">Save settings</button>
+</form>
+<p class="muted">Developer surfaces: REST API at <code>/api/highlights</code>, <code>/api/books</code>, <code>/api/review/due</code>, <code>/api/export</code> · CLI: <code>python cli.py --help</code> · MCP server: <code>python mcp_server.py</code> (stdio JSON-RPC).</p>
+{% endblock %}

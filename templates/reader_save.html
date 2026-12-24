@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Save article — HighlightLoop{% endblock %}
+{% block content %}
+<h1>Save an article</h1>
+{% if msg %}<div class="msg">{{ msg }}</div>{% endif %}
+<form method="post">
+  <label>Article URL</label>
+  <input type="url" name="url" required placeholder="https://example.com/article">
+  <button class="btn" type="submit">Save to Reader</button>
+</form>
+<h2>Or bulk-import a list of links</h2>
+<form method="post" action="{{ url_for('reader_bulk') }}">
+  <label>URLs, one per line</label>
+  <textarea name="urls" placeholder="https://example.com/article-1&#10;https://example.com/article-2"></textarea>
+  <button class="btn" type="submit">Save all links</button>
+</form>
+<p class="muted">The article text is extracted and saved locally, so you can highlight it even if the page later disappears.</p>
+{% endblock %}

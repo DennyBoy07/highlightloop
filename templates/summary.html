@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Summary — HighlightLoop{% endblock %}
+{% block content %}
+<h1>Summary</h1>
+<div class="card" style="font-size:18px">{{ summary }}</div>
+<p><a class="btn light" href="{{ url_for('read_doc', doc_id=doc_id) }}">← Back to document</a></p>
+<p class="muted">Extractive summary, made locally from the document's own sentences — no key needed.</p>
+{% endblock %}

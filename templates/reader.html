@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Reader — HighlightLoop{% endblock %}
+{% block content %}
+<h1>Reader</h1>
+<div class="toolbar">
+  <a class="btn" href="{{ url_for('reader_save') }}">+ Save article by URL</a>
+  <a class="btn" href="{{ url_for('reader_upload') }}">Upload EPUB / PDF</a>
+  <a class="btn" href="{{ url_for('feeds') }}">RSS feeds</a>
+  <a class="btn" href="{{ url_for('youtube') }}">YouTube transcript</a>
+  <a class="btn" href="{{ url_for('newsletter') }}">Newsletters</a>
+</div>
+<p>
+  <a href="{{ url_for('reader') }}">All</a> ·
+  <a href="{{ url_for('reader', status='inbox') }}">Inbox</a> ·
+  <a href="{{ url_for('reader', status='later') }}">Later</a> ·
+  <a href="{{ url_for('reader', status='archive') }}">Archive</a>
+  {% if status %} <span class="muted">(showing: {{ status }})</span>{% endif %}
+</p>
+{% for d in docs %}
+<div class="card">
+  <a href="{{ url_for('read_doc', doc_id=d.id) }}"><b>{{ d.source_title }}</b></a>
+  <span class="muted"> · {{ d.source_kind }} · {{ d.status }} · {{ (d.progress * 100)|round|int }}% read</span>
+</div>
+{% else %}
+<p class="muted">Nothing saved yet. Save an article, upload a book, or subscribe to an RSS feed.</p>
+{% endfor %}
+{% endblock %}

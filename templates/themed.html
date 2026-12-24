@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Themed Review — HighlightLoop{% endblock %}
+{% block content %}
+<h1>Themed Review</h1>
+<p class="muted">A review built around one topic, pulling matching highlights from all your books and articles.</p>
+<p>{% for t in tags %}<a class="tag" href="{{ url_for('themed', tag=t.name) }}">#{{ t.name }}</a>{% endfor %}</p>
+{% if tag %}<h2>Topic: #{{ tag }}</h2>{% endif %}
+{% for h in queue %}
+<div class="reviewcard">
+  “{{ h.text }}”
+  <div class="muted" style="margin-top:10px">— {{ h.source_title }}{% if h.source_author %} by {{ h.source_author }}{% endif %}</div>
+  <form method="post" action="{{ url_for('themed') }}">
+    <input type="hidden" name="highlight_id" value="{{ h.id }}">
+    <input type="hidden" name="tag" value="{{ tag }}">
+    <div class="ratebar">
+      <button type="submit" name="quality" value="0">Again</button>
+      <button type="submit" name="quality" value="3">Hard</button>
+      <button type="submit" name="quality" value="4">Good</button>
+      <button type="submit" name="quality" value="5">Easy</button>
+    </div>
+  </form>
+</div>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Upload book — HighlightLoop{% endblock %}
+{% block content %}
+<h1>Upload an EPUB or PDF</h1>
+{% if msg %}<div class="msg">{{ msg }}</div>{% endif %}
+<form method="post" enctype="multipart/form-data">
+  <label>EPUB or PDF file</label>
+  <input type="file" name="file" accept=".epub,.pdf" required>
+  <button class="btn" type="submit">Upload &amp; open in Reader</button>
+</form>
+<p class="muted">EPUBs are parsed directly. PDFs need the <i>pypdf</i> package (in requirements.txt).</p>
+{% endblock %}

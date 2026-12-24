@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Daily Review — HighlightLoop{% endblock %}
+{% block content %}
+<h1>Daily Review</h1>
+{% if msg %}<div class="msg">{{ msg }}</div>{% endif %}
+<p class="muted">Reviewed today: {{ done }} · Streak: {{ streak }} day(s). Spaced repetition brings each highlight back at the right time.</p>
+<div class="toolbar">
+  <a class="btn light" href="{{ url_for('themed') }}">Themed Review (by tag)</a>
+  <button class="btn" id="listenReview">▶ Listen to this review</button>
+  <button class="btn light" id="stopReview">Stop</button>
+  <form method="post" action="{{ url_for('review_digest') }}" style="display:inline">
+    <button class="btn light" type="submit">✉ Email me this review</button>
+  </form>
+</div>
+{% for h in queue %}
+<div class="reviewcard" id="review-{{ h.id }}">
+  “{{ h.text }}”
+  <div class="muted" style="margin-top:10px">— {{ h.source_title }}{% if h.source_author %} by {{ h.source_author }}{% endif %} · <a href="https://www.amazon.com/s?k={{ h.source_title|urlencode }}" target="_blank" rel="noopener">Amazon</a></div>
+  {% if h.note %}<div class="note">Note: {{ h.note }}</div>{% endif %}
+  <form method="post" action="{{ url_for('review') }}">
+    <input type="hidden" name="highlight_id" value="{{ h.id }}">
+    <div class="ratebar">
+      <button type="submit" name="quality" value="0">Again</button>
+      <button type="submit" name="quality" value="3">Hard</button>
+      <button type="submit" name="quality" value="4">Good</button>
+      <button type="submit" name="quality" value="5">Easy</button>
+    </div>
+  </form>
+</div>
+{% else %}
+<p class="muted">Nothing due right now — you're all caught up. New highlights join the queue tomorrow, or add more in the <a href="{{ url_for('library') }}">Library</a>.</p>
+{% endfor %}
+<script>
+document.getElementById('listenReview').onclick = () => {
+  speechSynthesis.cancel();
+  const text = Array.from(document.querySelectorAll('.reviewcard')).map(c => c.innerText).join(' ');
+  speechSynthesis.speak(new SpeechSynthesisUtterance(text));
+};
+document.getElementById('stopReview').onclick = () => speechSynthesis.cancel();
+</script>
+{% endblock %}

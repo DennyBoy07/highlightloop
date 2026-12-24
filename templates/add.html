@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Add highlight — HighlightLoop{% endblock %}
+{% block content %}
+<h1>Add a highlight</h1>
+<form method="post">
+  <label>Book / source title</label>
+  <input type="text" name="title" required placeholder="e.g. Atomic Habits">
+  <label>Author (optional)</label>
+  <input type="text" name="author" placeholder="e.g. James Clear">
+  <label>Highlight text</label>
+  <textarea name="text" id="hlText" required></textarea>
+  <button class="btn light" type="button" id="dictateBtn">🎤 Dictate (browser speech recognition)</button>
+  <span class="muted" id="dictateStatus"></span>
+  <label>Note (optional)</label>
+  <input type="text" name="note">
+  <label>Tags (comma-separated)</label>
+  <input type="text" name="tags" placeholder="e.g. habits, psychology">
+  <button class="btn" type="submit">Save highlight</button>
+</form>
+<script>
+document.getElementById('dictateBtn').onclick = () => {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { document.getElementById('dictateStatus').textContent = 'Speech recognition is not supported in this browser.'; return; }
+  const rec = new SR(); rec.lang = 'en-US'; rec.interimResults = false;
+  document.getElementById('dictateStatus').textContent = 'Listening… speak now.';
+  rec.onresult = (e) => {
+    document.getElementById('hlText').value += (document.getElementById('hlText').value ? ' ' : '') + e.results[0][0].transcript;
+    document.getElementById('dictateStatus').textContent = '';
+  };
+  rec.onerror = () => { document.getElementById('dictateStatus').textContent = 'Could not hear you — try again.'; };
+  rec.start();
+};
+</script>
+<p class="muted">Tip: for a whole book at once, use <a href="{{ url_for('import_page') }}">Import</a> — Kindle My Clippings, CSV, or a Kobo database.</p>
+{% endblock %}

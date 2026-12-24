@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Mastery flashcards — HighlightLoop{% endblock %}
+{% block content %}
+<h1>Mastery flashcards</h1>
+<p class="muted">Turn highlights into question-and-answer or fill-in-the-blank cards. They keep coming back until you remember them.</p>
+<h2>Due now ({{ cards|length }})</h2>
+{% for c in cards %}
+<div class="reviewcard">
+  <div id="q-{{ c.id }}">{{ c.question }}</div>
+  <p><button class="btn light" onclick="document.getElementById('a-{{ c.id }}').style.display='block'; this.style.display='none'">Reveal answer</button></p>
+  <div id="a-{{ c.id }}" style="display:none"><b>{{ c.answer }}</b>
+    <div class="muted">From: {{ c.source_title }} — “{{ c.highlight_text[:120] }}”</div>
+    <form method="post" action="{{ url_for('mastery') }}">
+      <input type="hidden" name="action" value="rate">
+      <input type="hidden" name="card_id" value="{{ c.id }}">
+      <div class="ratebar">
+        <button type="submit" name="quality" value="0">Again</button>
+        <button type="submit" name="quality" value="3">Hard</button>
+        <button type="submit" name="quality" value="4">Good</button>
+        <button type="submit" name="quality" value="5">Easy</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% else %}
+<p class="muted">No cards due. Make one from any highlight on its book page.</p>
+{% endfor %}
+<h2>All cards</h2>
+<table>
+  <tr><th>Question</th><th>Answer</th><th>Source</th><th>Due</th><th>Interval</th></tr>
+  {% for c in all_cards %}
+  <tr><td>{{ c.question[:80] }}</td><td>{{ c.answer[:60] }}</td><td>{{ c.source_title }}</td><td>{{ c.due }}</td><td>{{ c.interval_days }}d</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}
